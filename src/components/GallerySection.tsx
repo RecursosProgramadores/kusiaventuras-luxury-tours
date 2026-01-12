@@ -1,65 +1,234 @@
-const images = [
+// Fila superior: 5 imágenes (izquierda a derecha)
+const topRowImages = [
   {
-    src: "https://www.incatrailmachu.com/img/huancaya-discover-how-to-get-there-and-5-activities-to-enjoy-this-destination-258.jpg",
-    alt: "Cascadas de Huancaya - Destino principal"
+    src: "/images/paracaz-ica/islas ballestas paracas.jpg",
+    alt: "Islas Ballestas - Paracas"
   },
   {
-    src: "https://andinoperu.b-cdn.net/wp-content/uploads/2024/02/islas-ballestas-3.webp",
-    alt: "Islas Ballestas - Lobos marinos"
+    src: "/images/huancaya - vilca - laraos/laguna aul - huancaya.jpg",
+    alt: "Laguna azul - Huancaya"
   },
   {
-    src: "https://cdn.chimuadventures.com/cdn/ff/Ng5joY2Vte97cq24rPV0vyMfAbYFhOhjQxnKWBnOvzk/1701843130/public/inline-images/shutterstock_319275098.jpg",
-    alt: "Paisaje andino peruano"
+    src: "/images/nazca - ica/011b6389-ca47-47a7-a8de-d3020072b7d3.jpg",
+    alt: "Líneas de Nazca - Ica"
   },
   {
-    src: "https://trans-americas.com/wp-content/uploads/2020/07/Cajamarca-colonial-buildings.jpg",
-    alt: "Arquitectura colonial de Cajamarca"
+    src: "/images/paracaz-ica/reserva nacional paracas.jpg",
+    alt: "Reserva Nacional de Paracas"
   },
   {
-    src: "https://mediaim.expedia.com/localexpert/48073350/6a58d86d-6193-426b-94a6-22138d5a84f5.jpg",
-    alt: "Paisaje de la selva central"
+    src: "/images/huancaya - vilca - laraos/paseo en bote - huancaya.jpg",
+    alt: "Paseo en bote - Huancaya"
+  }
+];
+
+// Fila inferior: 5 imágenes diferentes (derecha a izquierda)
+const bottomRowImages = [
+  {
+    src: "/images/huancaya - vilca - laraos/domos huancaya.jpg",
+    alt: "Domos en Huancaya"
   },
   {
-    src: "https://i.ytimg.com/vi/TOR3nGGeVE0/maxresdefault.jpg",
-    alt: "Lagunas turquesas de Nor Yauyos"
+    src: "/images/cajamarca/bosque de piedras.jpg",
+    alt: "Bosque de piedras - Cajamarca"
+  },
+  {
+    src: "/images/tarma - la merced/0e5d56b9-c56e-4c39-b632-a9f9ddb6f435.jpg",
+    alt: "Tarma - La Merced"
+  },
+  {
+    src: "/images/paracaz-ica/mirador paracas.jpg",
+    alt: "Mirador de Paracas"
+  },
+  {
+    src: "/images/huancaya - vilca - laraos/mirador carhuayno - huancaya.jpg",
+    alt: "Mirador Carhuayno - Huancaya"
   }
 ];
 
 const GallerySection = () => {
+  // Duplicar imágenes 3 veces para loop infinito sin cortes
+  const topImagesExtended = [...topRowImages, ...topRowImages, ...topRowImages];
+  const bottomImagesExtended = [...bottomRowImages, ...bottomRowImages, ...bottomRowImages];
+
   return (
-    <section id="galeria" className="section-padding bg-background">
-      <div className="container-luxury">
-        <div className="text-center mb-14">
-          <h2 className="text-display-md text-charcoal mb-4">
+    <section id="galeria" className="py-16 md:py-20 bg-gradient-to-b from-black to-gray-900 overflow-hidden">
+      <div className="max-w-full">
+        {/* Título */}
+        <div className="text-center mb-12 px-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">
             Galería de Experiencias
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-gray-400 text-sm md:text-base">
             Momentos capturados de nuestros tours privados
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {images.map((image, index) => (
-            <div 
-              key={index} 
-              className={`relative overflow-hidden group cursor-pointer ${
-                index === 0 ? 'col-span-2 row-span-2' : ''
-              }`}
-            >
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-full object-cover aspect-square transition-transform duration-700 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/40 transition-all duration-300 flex items-center justify-center">
-                <span className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-sm font-medium">
-                  Ver más
-                </span>
+        <div className="space-y-6">
+          {/* Fila Superior - Izquierda a Derecha */}
+          <div className="relative">
+            <div className="marquee-container">
+              <div className="marquee-content marquee-left-to-right">
+                {topImagesExtended.map((image, index) => (
+                  <div
+                    key={index}
+                    className="marquee-item group"
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="marquee-image"
+                      loading="lazy"
+                    />
+                    <div className="marquee-overlay">
+                      <span className="marquee-overlay-text">{image.alt}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Fila Inferior - Derecha a Izquierda */}
+          <div className="relative">
+            <div className="marquee-container">
+              <div className="marquee-content marquee-right-to-left">
+                {bottomImagesExtended.map((image, index) => (
+                  <div
+                    key={index}
+                    className="marquee-item group"
+                  >
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      className="marquee-image"
+                      loading="lazy"
+                    />
+                    <div className="marquee-overlay">
+                      <span className="marquee-overlay-text">{image.alt}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <style>{`
+        /* Contenedor del marquee */
+        .marquee-container {
+          width: 100%;
+          overflow: hidden;
+          position: relative;
+        }
+
+        /* Contenido del marquee */
+        .marquee-content {
+          display: flex;
+          gap: 1rem;
+          width: fit-content;
+        }
+
+        /* Animación de izquierda a derecha */
+        .marquee-left-to-right {
+          animation: scroll-left 40s linear infinite;
+        }
+
+        /* Animación de derecha a izquierda */
+        .marquee-right-to-left {
+          animation: scroll-right 40s linear infinite;
+        }
+
+        /* Cada item del marquee */
+        .marquee-item {
+          position: relative;
+          flex-shrink: 0;
+          width: 280px;
+          height: 360px;
+          overflow: hidden;
+          border-radius: 8px;
+          cursor: pointer;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+          .marquee-item {
+            width: 220px;
+            height: 280px;
+          }
+        }
+
+        /* Imagen */
+        .marquee-image {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        /* Hover en item - zoom sin detener animación */
+        .marquee-item:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+          z-index: 10;
+        }
+
+        .marquee-item:hover .marquee-image {
+          transform: scale(1.1);
+        }
+
+        /* Overlay con texto */
+        .marquee-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          padding: 1.5rem;
+        }
+
+        .marquee-item:hover .marquee-overlay {
+          opacity: 1;
+        }
+
+        .marquee-overlay-text {
+          color: white;
+          font-size: 0.875rem;
+          font-weight: 600;
+          text-align: center;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+        }
+
+        /* Keyframes para scroll infinito - izquierda a derecha */
+        @keyframes scroll-left {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-33.333%);
+          }
+        }
+
+        /* Keyframes para scroll infinito - derecha a izquierda */
+        @keyframes scroll-right {
+          0% {
+            transform: translateX(-33.333%);
+          }
+          100% {
+            transform: translateX(0);
+          }
+        }
+
+        /* Pausar animación al hover (opcional) */
+        .marquee-container:hover .marquee-content {
+          animation-play-state: paused;
+        }
+      `}</style>
     </section>
   );
 };
