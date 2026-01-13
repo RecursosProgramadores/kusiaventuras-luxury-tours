@@ -24,7 +24,7 @@ const Hero = () => {
       <div className="relative z-10 container-luxury text-center text-white">
         <div className="max-w-4xl mx-auto animate-fade-in-up">
           <h1 className="text-display-xl text-white mb-6 tracking-tight">
-            Pon el Mundo en Tus Manos
+            Pon el Mundo en Tus Manitos
           </h1>
           
           <p className="text-body-lg text-white/90 max-w-2xl mx-auto mb-12 font-light">
