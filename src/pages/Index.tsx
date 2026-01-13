@@ -2,16 +2,13 @@ import { useEffect } from 'react';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import IntroSection from '@/components/IntroSection';
-import HowWereDifferent from '@/components/HowWereDifferent';
 import PopularTours from '@/components/PopularTours';
 import HowYouTravel from '@/components/HowYouTravel';
 import TestimonialsAwards from '@/components/TestimonialsAwards';
 import ProcessSection from '@/components/ProcessSection';
 import WhatWeDo from '@/components/WhatWeDo';
 import LuxuryApproach from '@/components/LuxuryApproach';
-import WhyKusiaventuras from '@/components/WhyKusiaventuras';
 import GallerySection from '@/components/GallerySection';
-import BlogSection from '@/components/BlogSection';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
@@ -31,16 +28,13 @@ const Index = () => {
       <Header />
       <Hero />
       <IntroSection />
-      <HowWereDifferent />
       <PopularTours />
       <HowYouTravel />
       <TestimonialsAwards />
       <ProcessSection />
       <WhatWeDo />
       <LuxuryApproach />
-      <WhyKusiaventuras />
       <GallerySection />
-      <BlogSection />
       <FinalCTA />
       <Footer />
       <WhatsAppFloat />

@@ -1,10 +1,27 @@
-import { Star, Award, Shield, Clock, Users } from 'lucide-react';
+import { Star } from 'lucide-react';
 
-const awards = [
-  { icon: Award, label: "10 años de experiencia" },
-  { icon: Shield, label: "Enfoque en privacidad" },
-  { icon: Clock, label: "Soporte 24/7" },
-  { icon: Users, label: "Satisfacción garantizada" }
+const testimonials = [
+  {
+    id: 1,
+    name: 'Eri Morimoto',
+    tour: 'Tour a Huancaya',
+    rating: 5,
+    text: 'Muchas gracias Kusi aventuras!... Buen servicio, buenos choferes, buen guía... Muchas gracias Alberto!!... por la bonita experiencia que vivimos ese fin de semana, nos encantó Huancaya!!... Super recomendado!!'
+  },
+  {
+    id: 2,
+    name: 'Carlos Rodríguez',
+    tour: 'Tour a Paracas',
+    rating: 5,
+    text: 'Una experiencia inolvidable! El servicio fue impecable, desde la organización hasta cada detalle del viaje. Los guías son muy profesionales y conocedores. Definitivamente volveremos para explorar más destinos con Kusiaventuras.'
+  },
+  {
+    id: 3,
+    name: 'María González',
+    tour: 'Tour a Oxapampa',
+    rating: 5,
+    text: 'Excelente atención y calidad en todo el servicio. Las instalaciones fueron de primera y el itinerario perfectamente planificado. Me encantó la atención personalizada y la flexibilidad del equipo. 100% recomendado para quienes buscan experiencias únicas.'
+  }
 ];
 
 const TestimonialsAwards = () => {
@@ -18,51 +35,34 @@ const TestimonialsAwards = () => {
           <div className="section-divider" />
         </div>
 
-        {/* Testimonial */}
-        <div className="max-w-3xl mx-auto mb-16">
-          <div className="relative bg-cream p-10 md:p-14">
-            <div className="absolute top-6 left-8 text-primary/20 text-8xl font-display leading-none">
-              "
-            </div>
-            
-            <div className="relative">
-              <div className="flex justify-center gap-1 mb-6">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={20} className="fill-gold text-gold" />
-                ))}
+        {/* Testimonials Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto mb-16">
+          {testimonials.map((testimonial) => (
+            <div key={testimonial.id} className="relative bg-cream p-8 md:p-10">
+              <div className="absolute top-4 left-6 text-primary/20 text-6xl font-display leading-none">
+                "
               </div>
               
-              <blockquote className="text-xl md:text-2xl font-display text-charcoal text-center leading-relaxed mb-8">
-                Muchas gracias Kusi aventuras!... Buen servicio, buenos choferes, buen guía... 
-                Muchas gracias Alberto!!... por la bonita experiencia que vivimos ese fin de semana, 
-                nos encantó Huancaya!!... Super recomendado!!
-              </blockquote>
-              
-              <footer className="text-center">
-                <cite className="not-italic">
-                  <span className="text-primary font-medium text-lg">Eri Morimoto</span>
-                  <span className="block text-muted-foreground text-sm mt-1">
-                    Tour a Huancaya
-                  </span>
-                </cite>
-              </footer>
-            </div>
-          </div>
-        </div>
-
-        {/* Awards/Benefits */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          {awards.map((award, index) => (
-            <div 
-              key={index} 
-              className="flex flex-col items-center text-center p-6 group"
-            >
-              <div className="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                <award.icon size={24} />
+              <div className="relative">
+                <div className="flex justify-center gap-1 mb-4">
+                  {[...Array(testimonial.rating)].map((_, i) => (
+                    <Star key={i} size={18} className="fill-gold text-gold" />
+                  ))}
+                </div>
+                
+                <blockquote className="text-lg font-display text-charcoal text-center leading-relaxed mb-6">
+                  {testimonial.text}
+                </blockquote>
+                
+                <footer className="text-center">
+                  <cite className="not-italic">
+                    <span className="text-primary font-medium text-base">{testimonial.name}</span>
+                    <span className="block text-muted-foreground text-sm mt-1">
+                      {testimonial.tour}
+                    </span>
+                  </cite>
+                </footer>
               </div>
-              <span className="text-charcoal font-medium text-sm">
-                {award.label}
-              </span>
             </div>
           ))}
         </div>
